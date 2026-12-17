@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "com.xm666.npcemfcompat.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "EMFMathMixin",
+    "EntityCustomNpcMixin",
+    "IronGolemAccessor",
+    "RenderCustomNpcMixin",
+    "RenderCustomNpcModelMixin",
+    "WolfRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
