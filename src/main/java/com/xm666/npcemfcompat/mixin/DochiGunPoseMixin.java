@@ -1,6 +1,6 @@
 package com.xm666.npcemfcompat.mixin;
 
-import com.xm666.npcemfcompat.NpcGunPose;
+import com.xm666.npcemfcompat.state.NpcGunPose;
 import net.dochi.tacznpcfire.client.TaczNpcClientAnimation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.world.entity.LivingEntity;

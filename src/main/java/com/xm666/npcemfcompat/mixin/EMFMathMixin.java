@@ -1,7 +1,7 @@
 package com.xm666.npcemfcompat.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.xm666.npcemfcompat.NpcCombatState;
+import com.xm666.npcemfcompat.state.NpcCombatState;
 import noppes.npcs.entity.EntityCustomNpc;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

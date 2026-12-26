@@ -1,4 +1,4 @@
-package com.xm666.npcemfcompat;
+package com.xm666.npcemfcompat.state;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.IronGolem;

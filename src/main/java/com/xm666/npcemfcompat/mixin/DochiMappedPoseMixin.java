@@ -1,6 +1,6 @@
 package com.xm666.npcemfcompat.mixin;
 
-import com.xm666.npcemfcompat.NpcGunPose;
+import com.xm666.npcemfcompat.state.NpcGunPose;
 import net.dochi.tacznpcfire.client.MappedCustomNpcPlayerModelPose;
 import net.minecraft.client.model.Model;
 import net.minecraft.world.entity.Entity;

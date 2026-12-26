@@ -1,7 +1,7 @@
 package com.xm666.npcemfcompat.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.xm666.npcemfcompat.NpcCombatState;
+import com.xm666.npcemfcompat.state.NpcCombatState;
 import net.minecraft.client.renderer.entity.WolfRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.animal.Wolf;

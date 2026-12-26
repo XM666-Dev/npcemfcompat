@@ -1,8 +1,9 @@
-package com.xm666.npcemfcompat;
+package com.xm666.npcemfcompat.state;
 
 import com.tacz.guns.api.TimelessAPI;
 import com.tacz.guns.api.entity.IGunOperator;
 import com.tacz.guns.api.item.IGun;
+import com.xm666.npcemfcompat.NPCEMFCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -21,7 +22,6 @@ import traben.entity_model_features.models.animation.state.EMFBipedPose;
 import traben.entity_model_features.models.animation.state.EMFEntityRenderState;
 import traben.entity_model_features.models.animation.state.EMFState;
 
-import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import java.util.function.Supplier;
@@ -29,7 +29,7 @@ import java.util.function.Supplier;
 @EventBusSubscriber(modid = NPCEMFCompat.MODID, value = Dist.CLIENT)
 public final class NpcGunPose {
     // Entity-owned UUIDs allow unloaded NPCs and render proxies to be collected.
-    private static final Map<UUID, NpcGunPose> poses = new WeakHashMap<>();
+    private static final WeakHashMap<UUID, NpcGunPose> POSES = new WeakHashMap<>();
     private static boolean enabled;
 
     private final Vector3f headRotation;
@@ -74,13 +74,13 @@ public final class NpcGunPose {
     }
 
     public static void clear(Entity entity) {
-        poses.remove(entity.getUUID());
+        POSES.remove(entity.getUUID());
     }
 
     public static void map(Entity source, Entity mapped) {
-        NpcGunPose pose = poses.get(source.getUUID());
+        NpcGunPose pose = POSES.get(source.getUUID());
         if (pose == null) clear(mapped);
-        else poses.put(mapped.getUUID(), pose);
+        else POSES.put(mapped.getUUID(), pose);
     }
 
     public static void capture(LivingEntity entity, ItemStack weapon, ModelPart head, ModelPart body,
@@ -93,16 +93,16 @@ public final class NpcGunPose {
         }
         float aim = 0f;
         if (entity instanceof IGunOperator operator) aim = operator.getSynAimingProgress();
-        poses.put(entity.getUUID(), new NpcGunPose(head, body, left, right, aim));
+        POSES.put(entity.getUUID(), new NpcGunPose(head, body, left, right, aim));
     }
 
     private static NpcGunPose current() {
         EMFEntityRenderState state = EMFState.state();
         if (state == null || state.isFirstPersonHand()) return null;
-        NpcGunPose pose = poses.get(state.uuid());
+        NpcGunPose pose = POSES.get(state.uuid());
         // A proxy can outlive the last call to the mapped model adapter.
         if (pose != null && System.nanoTime() - pose.capturedAt > 500_000_000L) {
-            poses.remove(state.uuid());
+            POSES.remove(state.uuid());
             return null;
         }
         return pose;
