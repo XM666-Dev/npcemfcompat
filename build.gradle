@@ -82,6 +82,8 @@ dependencies {
     implementation "curse.maven:entity-model-features-844662:8909425"
     implementation "curse.maven:entity-texture-features-fabric-568563:8908931"
     implementation "curse.maven:customnpcs-unofficial-1052708:7411561"
+    implementation "curse.maven:dochis-warfare-1553237:10499206"
+    implementation "curse.maven:timeless-and-classics-zero-1028108:9623169"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

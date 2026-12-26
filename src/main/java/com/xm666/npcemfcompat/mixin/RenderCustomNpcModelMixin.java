@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import traben.entity_model_features.models.IEMFModel;
 
-@Mixin(targets = "noppes.npcs.client.renderer.RenderCustomNpc$2")
+@Mixin(targets = "noppes.npcs.client.renderer.RenderCustomNpc$2", remap = false)
 public class RenderCustomNpcModelMixin {
     @Shadow
     @Final

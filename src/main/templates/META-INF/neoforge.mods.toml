@@ -40,3 +40,15 @@ config="${mod_id}.mixins.json"
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="dochi_warfare"
+    type="optional"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.${mod_id}]]
+    modId="tacz"
+    type="optional"
+    ordering="NONE"
+    side="CLIENT"

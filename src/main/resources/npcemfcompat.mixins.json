@@ -3,6 +3,8 @@
   "package": "com.xm666.npcemfcompat.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "DochiGunPoseMixin",
+    "DochiMappedPoseMixin",
     "EMFMathMixin",
     "EntityCustomNpcMixin",
     "IronGolemAccessor",
