@@ -8,6 +8,7 @@
     "EMFMathMixin",
     "EntityCustomNpcMixin",
     "IronGolemAccessor",
+    "RenderCustomNpcLayerMixin",
     "RenderCustomNpcMixin",
     "RenderCustomNpcModelMixin",
     "WolfRendererMixin"
