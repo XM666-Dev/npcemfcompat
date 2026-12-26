@@ -3,6 +3,7 @@ package com.xm666.npcemfcompat.state;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.entity.monster.Vindicator;
 import noppes.npcs.entity.EntityCustomNpc;
 import traben.entity_model_features.models.animation.state.EMFState;
 
@@ -92,6 +93,14 @@ public final class NpcCombatState {
         return state == null ? 0 : state.golemAttackTicks;
     }
 
+    public static boolean isAttackingOrSwinging(EntityCustomNpc npc) {
+        return npc.isAttacking() || npc.swinging;
+    }
+
+    public boolean displaysVindicator() {
+        return displayEntity.get() instanceof Vindicator;
+    }
+
     public boolean aggressive() {
         EntityCustomNpc npc = npc();
         if (npc == null) {
@@ -100,7 +109,10 @@ public final class NpcCombatState {
         if (displayEntity.get() instanceof Wolf) {
             return npc.isAttacking();
         }
-        return npc.isAttacking() || npc.swinging || golemAttackTicks > 0 || npc.isAggressive();
+        if (displaysVindicator()) {
+            return isAttackingOrSwinging(npc);
+        }
+        return isAttackingOrSwinging(npc) || golemAttackTicks > 0 || npc.isAggressive();
     }
 
     public static NpcCombatState current() {

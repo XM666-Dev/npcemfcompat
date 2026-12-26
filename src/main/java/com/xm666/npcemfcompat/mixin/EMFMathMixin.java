@@ -12,7 +12,14 @@ abstract class EMFMathMixin {
     @ModifyReturnValue(method = "isAggressive", at = @At("RETURN"))
     private static boolean npcemfcompat$aggressive(boolean original) {
         NpcCombatState state = NpcCombatState.current();
-        return original || (state != null && state.aggressive());
+        if (state == null) {
+            return original;
+        }
+        if (state.displaysVindicator()) {
+            // EMF can read the NPC's own mob flag instead of the display entity's flag.
+            return state.aggressive();
+        }
+        return original || state.aggressive();
     }
 
     @ModifyReturnValue(method = {"getAngerTime", "getAngerTimeStart"}, at = @At("RETURN"))

@@ -46,16 +46,17 @@ abstract class RenderCustomNpcMixin {
             NpcCombatState.syncWolfAnger(npc, wolf);
             return renderer;
         }
+        if (entity instanceof Vindicator vindicator) {
+            // Vanilla uses this flag for both the arm pose and the held-item layer.
+            vindicator.setAggressive(NpcCombatState.isAttackingOrSwinging(npc));
+            return renderer;
+        }
         if (!(renderer instanceof LivingEntityRenderer<?, ?> living)
                 || !(living.getModel() instanceof IEMFModel model) || !model.emf$isEMFModel()) {
             return renderer;
         }
         if (entity instanceof IronGolem golem) {
             ((IronGolemAccessor) golem).npcemfcompat$setAttackAnimationTick(NpcCombatState.attackTicks(golem));
-        } else if (entity instanceof Vindicator vindicator) {
-            // The vanilla held-item layer and uncrossed arm pose share this flag.
-            boolean equipped = !vindicator.getMainHandItem().isEmpty() || !vindicator.getOffhandItem().isEmpty();
-            vindicator.setAggressive(npc.isAttacking() || npc.swinging || equipped);
         }
         return renderer;
     }
